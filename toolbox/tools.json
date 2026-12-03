@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-02",
   "folders": {
     "remnote": [
       {
@@ -73,6 +73,14 @@
       {
         "repo": "baney75/myelinate",
         "why": "A Claude Code plugin with 14 Socratic tutoring skills, including flashcards and notes review, worth reading next to Feynman Coach for prompt ideas. New and small, so treat it as a trial."
+      },
+      {
+        "repo": "Aperivue/medsci-skills",
+        "why": "Skills built by a physician researcher that check references against PubMed, run stats and audit a draft against reporting guidelines, useful for your MAMS thesis and Priolo lab write-ups."
+      },
+      {
+        "repo": "LilProff/claude-study-skills",
+        "why": "Study skills that turn your slides and notes into lessons, flashcards, mnemonics and a day-by-day plan, worth mining for ideas next to Why Loop and Feynman Coach. Version 0.1 from one developer, so treat it as a trial."
       }
     ],
     "mcp-servers": [
@@ -91,6 +99,10 @@
       {
         "repo": "yilewang/llm-for-zotero",
         "why": "A research agent inside Zotero that answers questions across your saved papers with citations, useful for keeping up with Priolo lab reading."
+      },
+      {
+        "repo": "papersgpt/papersgpt-for-zotero",
+        "why": "A Zotero plugin that searches across all your saved papers, sends you a daily digest of new PubMed and bioRxiv papers on topics you pick, and connects to Claude through its own MCP server."
       }
     ],
     "diagrams": [
