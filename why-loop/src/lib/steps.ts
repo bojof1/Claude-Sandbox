@@ -88,11 +88,11 @@ export const STEPS_FULL: Step[] = [
   },
   {
     title: 'Miss log',
-    how: 'Log wrong reasoning only, not careless slips.',
+    how: 'Tag why you missed each one in Error DNA, careless slips included.',
     time: '2 min',
     todo: [
-      'For each question you got wrong because your reasoning was wrong, log one line in the Miss log tab.',
-      'Skip careless slips like misreading.',
+      'Log every miss in the Error DNA tab and tap why you missed it. Careless slips count: they are habits, and habits are the cheapest points to win back.',
+      'Add a few words on the question and the right reason so it comes back for a re-test.',
       'Fix the map where the arrow was wrong, and add a what-if card on it.',
       'In one week the log brings each miss back. Use a fresh question, not the same one.',
     ],

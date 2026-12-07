@@ -1,3 +1,5 @@
+import { cleanAttempts, type Attempt } from './dnaLogic';
+
 /**
  * Why Loop data: what is saved in RemNote synced storage, how to read it safely,
  * and how to merge two edits so one device does not erase another's changes.
@@ -40,6 +42,8 @@ export interface Miss {
   /** When it was fixed on a re-test. */
   closed?: number;
   lectureId?: string;
+  /** Error DNA miss reasons, when the miss came from a practice session. */
+  why?: string[];
 }
 
 export interface Week {
@@ -59,9 +63,11 @@ export interface Data {
   override: Record<string, string>;
   /** Day of the week for the weekly review, 0 = Sunday. */
   weeklyDay?: number;
+  /** Error DNA: every practice question logged (how sure, right or wrong, why missed). */
+  att: Attempt[];
 }
 
-export const EMPTY: Data = { lectures: [], misses: [], weeks: [], exams: {}, override: {} };
+export const EMPTY: Data = { lectures: [], misses: [], weeks: [], exams: {}, override: {}, att: [] };
 
 /** Turn whatever is in storage into valid Data, dropping anything malformed. */
 export function normalize(raw: any): Data {
@@ -88,6 +94,7 @@ export function normalize(raw: any): Data {
     exams: obj(raw?.exams),
     override: obj(raw?.override),
     weeklyDay: typeof raw?.weeklyDay === 'number' ? raw.weeklyDay : undefined,
+    att: cleanAttempts(raw?.att),
   };
 }
 
@@ -118,6 +125,7 @@ export function merge(base: Data, mine: Data, theirs: Data): Data {
     exams: mergeObj(base.exams, mine.exams, theirs.exams),
     override: mergeObj(base.override, mine.override, theirs.override),
     weeklyDay: mine.weeklyDay !== base.weeklyDay ? mine.weeklyDay : theirs.weeklyDay,
+    att: mergeList(base.att, mine.att, theirs.att, (a) => a.id),
   };
 }
 
