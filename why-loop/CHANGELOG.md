@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 (2026-12-06)
+
+- New Error DNA tab. Log each practice question in a few taps: how sure you were (Guess, Kinda, Sure), right or wrong, and why you missed it (10 reasons in 4 groups: Know it, Read it, Decide it, Other).
+- Dashboard: right %, sure-but-wrong count, lucky guesses, pace, top miss reasons with a trend against the window before, how sure vs how right, and the share of skill misses.
+- Your #1 trap (3+ misses of one kind in 14 days) shows on the Today tab with its fix.
+- Misses and lucky guesses with notes go into the miss log for a one-week re-test, tagged with their trap.
+- Trap cards and miss cards go to an "Error DNA cards" page so RemNote spaces them.
+- "Copy my week for Claude" builds the text for a Sunday coach report.
+- The Miss log step now logs careless slips too.
+
 ## 1.2.1 (2026-11-25)
 
 - Asks RemNote for read, create and modify only. It never deleted Rems, so the delete permission is gone.

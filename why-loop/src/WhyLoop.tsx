@@ -15,6 +15,8 @@ import {
   uid,
 } from './lib/data';
 import { addCard, addChild, copyText, richTextToLabel } from './lib/rem';
+import { ErrorDna } from './lib/ErrorDna';
+import { TYPE, topTrap, type Attempt } from './lib/dnaLogic';
 import {
   CARDS_STEP,
   MAP_STEP,
@@ -35,7 +37,7 @@ import {
  * you between devices.
  */
 
-type Tab = 'today' | 'lecture' | 'misses' | 'week';
+type Tab = 'today' | 'lecture' | 'dna' | 'misses' | 'week';
 interface TodoItem {
   key: string;
   text: string;
@@ -162,7 +164,12 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
   // ---------- what is due ----------
   const now = Date.now();
   const courses = [
-    ...new Set([...data.lectures.map((l) => l.course), ...data.weeks.map((w) => w.course), ...Object.keys(data.exams)]),
+    ...new Set([
+      ...data.lectures.map((l) => l.course),
+      ...data.weeks.map((w) => w.course),
+      ...Object.keys(data.exams),
+      ...data.att.map((a) => a.c),
+    ]),
   ].filter(Boolean);
   const dueMisses = data.misses.filter((m) => !m.closed && m.due <= now);
   const lastRedraw = (l: Lecture) => l.redrawn || 0;
@@ -421,6 +428,27 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
       ),
     });
 
+  // ---------- Error DNA ----------
+  const trap = topTrap(data.att, now);
+  /** Save one practice question; wrong ones (and lucky guesses) with notes also go to the miss log. */
+  const logAttempt = (a: Attempt, reMiss: boolean) => {
+    const m: Miss | null = reMiss
+      ? {
+          id: a.id,
+          t: a.t,
+          due: a.t + 7 * DAY,
+          where: [a.c, a.src].filter(Boolean).join(' · '),
+          question: a.q || '(no question text)',
+          said: a.ok ? 'Lucky guess' : '',
+          right: a.right || '(add the right reason)',
+          why: a.why,
+        }
+      : null;
+    save({ ...data, att: [a, ...data.att], misses: m ? [m, ...data.misses] : data.misses });
+  };
+  const undoAttempt = (id: string) =>
+    save({ ...data, att: data.att.filter((a) => a.id !== id), misses: data.misses.filter((m) => m.id !== id) });
+
   // ---------- Weekly tab ----------
   const [wk, setWk] = useState({ course: '', right: '', total: '' });
   const [newCourse, setNewCourse] = useState('');
@@ -508,6 +536,9 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
         <button style={pill(tab === 'lecture')} onClick={() => setTab('lecture')}>
           Lectures
         </button>
+        <button style={pill(tab === 'dna')} onClick={() => setTab('dna')}>
+          Error DNA
+        </button>
         <button style={pill(tab === 'misses')} onClick={() => setTab('misses')}>
           Miss log{dueMisses.length ? ` (${dueMisses.length} due)` : ''}
         </button>
@@ -521,9 +552,21 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
         ))}
       </datalist>
 
+      {/* ---------------- Error DNA ---------------- */}
+      {tab === 'dna' && <ErrorDna attempts={data.att} courses={courses} onLog={logAttempt} onUndo={undoAttempt} />}
+
       {/* ---------------- Today ---------------- */}
       {tab === 'today' && (
         <>
+          {trap && (
+            <div style={{ ...box, borderColor: WARN, cursor: 'pointer' }} onClick={() => setTab('dna')}>
+              <div style={dim}>Your #1 trap right now</div>
+              <b style={{ color: WARN }}>{trap.label}</b>
+              <div>
+                Your fix: <b>{trap.fix}</b>
+              </div>
+            </div>
+          )}
           {todo.length > 0 ? (
             <div style={{ ...box, borderColor: BLUE }}>
               <div style={dim}>Now</div>
@@ -617,7 +660,7 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
             </div>
             {quick.open && (
               <>
-                <div style={dim}>Only wrong reasoning, not careless slips. It comes back for a re-test in one week.</div>
+                <div style={dim}>It comes back for a re-test in one week. Doing a whole set? Use the Error DNA tab instead: it also tracks why you miss.</div>
                 {quick.paste ? (
                   <>
                     <textarea
@@ -839,6 +882,11 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
                               </div>
                             )}
                             {i === QUICK_TEST_STEP && scoreNote && <div style={{ marginTop: 4, color: WARN }}>{scoreNote}</div>}
+                            {i === QUICK_TEST_STEP && (
+                              <button style={{ ...pill(false), marginTop: 6 }} onClick={() => setTab('dna')}>
+                                Log each question in Error DNA
+                              </button>
+                            )}
                             {i === QUICK_TEST_STEP && l.quick && (
                               <div style={{ marginTop: 4 }}>
                                 Saved: {l.quick[0]} of {l.quick[1]}.
@@ -968,7 +1016,7 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
         <>
           <div style={box}>
             <b>Log a miss</b>
-            <div style={dim}>Only wrong reasoning. Skip careless slips. The re-test is set for one week out.</div>
+            <div style={dim}>The re-test is set for one week out. For whole question sets, the Error DNA tab is faster.</div>
             <input style={field} placeholder="Course and lecture" value={miss.where} onChange={(e) => setMiss({ ...miss, where: e.target.value })} />
             <input style={field} placeholder="The question" value={miss.question} onChange={(e) => setMiss({ ...miss, question: e.target.value })} />
             <input style={field} placeholder="What I said" value={miss.said} onChange={(e) => setMiss({ ...miss, said: e.target.value })} />
@@ -1003,6 +1051,11 @@ export function WhyLoop({ pageId }: { pageId: string | undefined }) {
                     <span style={dim}>Right reason: </span>
                     {m.right}
                   </div>
+                  {(m.why || []).length > 0 && (
+                    <div style={{ color: WARN }}>
+                      Trap: {(m.why || []).map((w) => TYPE[w]?.label).filter(Boolean).join(', ')}
+                    </div>
+                  )}
                   {due && (
                     <>
                       <div style={{ ...dim, marginTop: 4 }}>Use a fresh question on the same idea, not this one.</div>
