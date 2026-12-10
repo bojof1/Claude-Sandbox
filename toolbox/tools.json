@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-09",
   "folders": {
     "remnote": [
       {
@@ -29,6 +29,14 @@
       {
         "repo": "Justtolook/RemNote-Statistics-Plugin",
         "why": "Adds charts and a review heatmap inside RemNote, so you can see which Why Loop and Bubble Map decks are actually getting reviewed."
+      },
+      {
+        "repo": "Mack-Yilman/remnote-study-ai",
+        "why": "A Claude Code plugin that links to RemNote's built-in MCP server, asks before deleting Rems and turns study mistakes into cards, a good pattern for wiring Why Loop and Feynman Coach to RemNote (Windows only, README in Spanish)."
+      },
+      {
+        "repo": "LukasFlorian/RemCraft",
+        "why": "A free open source app that copies RemNote's card syntax, FSRS-6 and exam scheduler, so you can read exactly how those pieces work when building your own plugins."
       }
     ],
     "spaced-repetition": [
@@ -103,6 +111,10 @@
       {
         "repo": "papersgpt/papersgpt-for-zotero",
         "why": "A Zotero plugin that searches across all your saved papers, sends you a daily digest of new PubMed and bioRxiv papers on topics you pick, and connects to Claude through its own MCP server."
+      },
+      {
+        "repo": "introfini/ZotSeek",
+        "why": "Searches your Zotero papers by meaning on your own machine and lets Claude cite results with links that open to the matching PDF page, useful for Priolo lab reading."
       }
     ],
     "diagrams": [
