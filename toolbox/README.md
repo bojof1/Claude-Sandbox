@@ -2,7 +2,7 @@
 
 Tools for learning, productivity and organization, sorted by folder. A weekly scout adds new finds to `tools.json` and rebuilds this page.
 
-Last updated 2026-12-02.
+Last updated 2026-12-09.
 
 Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it updates existing clones.
 
@@ -17,6 +17,8 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [bjsi/incremental-everything](https://github.com/bjsi/incremental-everything) | Mixes lab papers, notes and video clips into your RemNote review queue in small pieces, so Priolo lab reading gets done alongside your cards. |
 | [melvinmng/remnote-flashcard-notes](https://github.com/melvinmng/remnote-flashcard-notes) | Shows a notes field under each flashcard during review, a natural spot for your Why Loop reasoning. Brand new with one developer, so treat it as a trial. |
 | [Justtolook/RemNote-Statistics-Plugin](https://github.com/Justtolook/RemNote-Statistics-Plugin) | Adds charts and a review heatmap inside RemNote, so you can see which Why Loop and Bubble Map decks are actually getting reviewed. |
+| [Mack-Yilman/remnote-study-ai](https://github.com/Mack-Yilman/remnote-study-ai) | A Claude Code plugin that links to RemNote's built-in MCP server, asks before deleting Rems and turns study mistakes into cards, a good pattern for wiring Why Loop and Feynman Coach to RemNote (Windows only, README in Spanish). |
+| [LukasFlorian/RemCraft](https://github.com/LukasFlorian/RemCraft) | A free open source app that copies RemNote's card syntax, FSRS-6 and exam scheduler, so you can read exactly how those pieces work when building your own plugins. |
 
 ## Spaced repetition  (`spaced-repetition/`)
 
@@ -49,6 +51,7 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [robert7/remnote-mcp-server](https://github.com/robert7/remnote-mcp-server) | Lets Claude search, read and write your RemNote knowledge base, so skills like Why Loop and Feynman Coach can work straight from your real notes. |
 | [yilewang/llm-for-zotero](https://github.com/yilewang/llm-for-zotero) | A research agent inside Zotero that answers questions across your saved papers with citations, useful for keeping up with Priolo lab reading. |
 | [papersgpt/papersgpt-for-zotero](https://github.com/papersgpt/papersgpt-for-zotero) | A Zotero plugin that searches across all your saved papers, sends you a daily digest of new PubMed and bioRxiv papers on topics you pick, and connects to Claude through its own MCP server. |
+| [introfini/ZotSeek](https://github.com/introfini/ZotSeek) | Searches your Zotero papers by meaning on your own machine and lets Claude cite results with links that open to the matching PDF page, useful for Priolo lab reading. |
 
 ## Diagrams  (`diagrams/`)
 
