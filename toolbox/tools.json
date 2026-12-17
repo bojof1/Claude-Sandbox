@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-16",
   "folders": {
     "remnote": [
       {
@@ -89,6 +89,14 @@
       {
         "repo": "LilProff/claude-study-skills",
         "why": "Study skills that turn your slides and notes into lessons, flashcards, mnemonics and a day-by-day plan, worth mining for ideas next to Why Loop and Feynman Coach. Version 0.1 from one developer, so treat it as a trial."
+      },
+      {
+        "repo": "meetjames24/med-ai-magicians",
+        "why": "Eight Claude skills for med students plus a citation checker and a weekly PubMed digest, worth borrowing from for Feynman Coach and for keeping up with Priolo lab literature."
+      },
+      {
+        "repo": "Antation/med-notes",
+        "why": "A small set of Claude skills that turn lectures into medical study notes, useful as a comparison point for how Why Loop pages are laid out. Brand new with no users yet, so read the skills before installing."
       }
     ],
     "mcp-servers": [
@@ -98,7 +106,7 @@
       },
       {
         "repo": "54yyyu/zotero-mcp",
-        "why": "Connects a Zotero library to Claude with semantic search and PDF annotations. Fits Priolo lab reading and thesis citations."
+        "why": "Lets Claude search your Zotero library for Priolo lab papers. WARNING: version 0.18.1 was hijacked on Dec 10, 2026 and shipped malware for Mac and Windows; pin zotero-mcp-server==0.18.0 and check what you have installed before using it."
       },
       {
         "repo": "robert7/remnote-mcp-server",
@@ -137,6 +145,10 @@
       {
         "repo": "chempane/chempane",
         "why": "Draws molecules, reaction mechanisms and protein structures from a plain request in Claude Desktop and can export Anki style cards, good for organic chemistry and biochem review."
+      },
+      {
+        "repo": "excalidraw/cli",
+        "why": "Excalidraw's command line tool now lets Claude draw and edit Excalidraw diagrams from a shell with no MCP setup, handy for Bubble Map style sketches (needs the paid Excalidraw+ plan)."
       }
     ],
     "deepseek-harness": [
