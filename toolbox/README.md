@@ -2,7 +2,7 @@
 
 Tools for learning, productivity and organization, sorted by folder. A weekly scout adds new finds to `tools.json` and rebuilds this page.
 
-Last updated 2026-12-09.
+Last updated 2026-12-16.
 
 Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it updates existing clones.
 
@@ -41,13 +41,15 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [baney75/myelinate](https://github.com/baney75/myelinate) | A Claude Code plugin with 14 Socratic tutoring skills, including flashcards and notes review, worth reading next to Feynman Coach for prompt ideas. New and small, so treat it as a trial. |
 | [Aperivue/medsci-skills](https://github.com/Aperivue/medsci-skills) | Skills built by a physician researcher that check references against PubMed, run stats and audit a draft against reporting guidelines, useful for your MAMS thesis and Priolo lab write-ups. |
 | [LilProff/claude-study-skills](https://github.com/LilProff/claude-study-skills) | Study skills that turn your slides and notes into lessons, flashcards, mnemonics and a day-by-day plan, worth mining for ideas next to Why Loop and Feynman Coach. Version 0.1 from one developer, so treat it as a trial. |
+| [meetjames24/med-ai-magicians](https://github.com/meetjames24/med-ai-magicians) | Eight Claude skills for med students plus a citation checker and a weekly PubMed digest, worth borrowing from for Feynman Coach and for keeping up with Priolo lab literature. |
+| [Antation/med-notes](https://github.com/Antation/med-notes) | A small set of Claude skills that turn lectures into medical study notes, useful as a comparison point for how Why Loop pages are laid out. Brand new with no users yet, so read the skills before installing. |
 
 ## MCP servers  (`mcp-servers/`)
 
 | Repo | Why it's here |
 |---|---|
 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Official MCP server collection. Filesystem, git, fetch and more. |
-| [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) | Connects a Zotero library to Claude with semantic search and PDF annotations. Fits Priolo lab reading and thesis citations. |
+| [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) | Lets Claude search your Zotero library for Priolo lab papers. WARNING: version 0.18.1 was hijacked on Dec 10, 2026 and shipped malware for Mac and Windows; pin zotero-mcp-server==0.18.0 and check what you have installed before using it. |
 | [robert7/remnote-mcp-server](https://github.com/robert7/remnote-mcp-server) | Lets Claude search, read and write your RemNote knowledge base, so skills like Why Loop and Feynman Coach can work straight from your real notes. |
 | [yilewang/llm-for-zotero](https://github.com/yilewang/llm-for-zotero) | A research agent inside Zotero that answers questions across your saved papers with citations, useful for keeping up with Priolo lab reading. |
 | [papersgpt/papersgpt-for-zotero](https://github.com/papersgpt/papersgpt-for-zotero) | A Zotero plugin that searches across all your saved papers, sends you a daily digest of new PubMed and bioRxiv papers on topics you pick, and connects to Claude through its own MCP server. |
@@ -62,6 +64,7 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp) | Official draw.io server that lets Claude build editable pathway and mechanism diagrams you can keep tweaking by hand. |
 | [veelenga/claude-mermaid](https://github.com/veelenga/claude-mermaid) | Lets Claude draw Mermaid diagrams and shows them live as they change, handy for quick pathway or mechanism sketches. |
 | [chempane/chempane](https://github.com/chempane/chempane) | Draws molecules, reaction mechanisms and protein structures from a plain request in Claude Desktop and can export Anki style cards, good for organic chemistry and biochem review. |
+| [excalidraw/cli](https://github.com/excalidraw/cli) | Excalidraw's command line tool now lets Claude draw and edit Excalidraw diagrams from a shell with no MCP setup, handy for Bubble Map style sketches (needs the paid Excalidraw+ plan). |
 
 ## DeepSeek Harness  (`deepseek-harness/`)
 
