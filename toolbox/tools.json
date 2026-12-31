@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "folders": {
     "remnote": [
       {
@@ -37,6 +37,10 @@
       {
         "repo": "LukasFlorian/RemCraft",
         "why": "A free open source app that copies RemNote's card syntax, FSRS-6 and exam scheduler, so you can read exactly how those pieces work when building your own plugins."
+      },
+      {
+        "repo": "romirbasu/romemory",
+        "why": "A RemNote plugin that turns what you study with Claude into real cards, then uses FSRS to show how ready you are for an exam and which cards to review today, close to what you want from Why Loop."
       }
     ],
     "spaced-repetition": [
@@ -55,6 +59,10 @@
       {
         "repo": "JuliusBrussee/revu-swift",
         "why": "Open source local-first macOS flashcard app on FSRS. Reference build for MCAT Pattern Academy."
+      },
+      {
+        "repo": "Zibhelina/etude",
+        "why": "An open source flashcard app where each card type is a small program with FSRS-6, exam deadlines and a command line for AI agents, a good reference for MCAT Pattern Academy."
       }
     ],
     "claude-skills": [
@@ -97,6 +105,10 @@
       {
         "repo": "Antation/med-notes",
         "why": "A small set of Claude skills that turn lectures into medical study notes, useful as a comparison point for how Why Loop pages are laid out. Brand new with no users yet, so read the skills before installing."
+      },
+      {
+        "repo": "atharva557/teach-me-everything",
+        "why": "A popular Claude skill that turns lecture notes or a topic into one HTML study book with quizzes and flashcards, worth comparing with Feynman Coach for how it checks understanding."
       }
     ],
     "mcp-servers": [
@@ -123,6 +135,10 @@
       {
         "repo": "introfini/ZotSeek",
         "why": "Searches your Zotero papers by meaning on your own machine and lets Claude cite results with links that open to the matching PDF page, useful for Priolo lab reading."
+      },
+      {
+        "repo": "cyanheads/nih-reporter-mcp-server",
+        "why": "Lets Claude look up NIH grants, see who funds a lab and link grants to their PubMed papers, handy for reading up on the Priolo lab's field and labs you might apply to."
       }
     ],
     "diagrams": [
