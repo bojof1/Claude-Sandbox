@@ -2,7 +2,7 @@
 
 Tools for learning, productivity and organization, sorted by folder. A weekly scout adds new finds to `tools.json` and rebuilds this page.
 
-Last updated 2026-12-16.
+Last updated 2026-12-30.
 
 Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it updates existing clones.
 
@@ -19,6 +19,7 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [Justtolook/RemNote-Statistics-Plugin](https://github.com/Justtolook/RemNote-Statistics-Plugin) | Adds charts and a review heatmap inside RemNote, so you can see which Why Loop and Bubble Map decks are actually getting reviewed. |
 | [Mack-Yilman/remnote-study-ai](https://github.com/Mack-Yilman/remnote-study-ai) | A Claude Code plugin that links to RemNote's built-in MCP server, asks before deleting Rems and turns study mistakes into cards, a good pattern for wiring Why Loop and Feynman Coach to RemNote (Windows only, README in Spanish). |
 | [LukasFlorian/RemCraft](https://github.com/LukasFlorian/RemCraft) | A free open source app that copies RemNote's card syntax, FSRS-6 and exam scheduler, so you can read exactly how those pieces work when building your own plugins. |
+| [romirbasu/romemory](https://github.com/romirbasu/romemory) | A RemNote plugin that turns what you study with Claude into real cards, then uses FSRS to show how ready you are for an exam and which cards to review today, close to what you want from Why Loop. |
 
 ## Spaced repetition  (`spaced-repetition/`)
 
@@ -28,6 +29,7 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [open-spaced-repetition/ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | FSRS in TypeScript. Drop-in scheduler if Why Loop or Pattern Academy ever needs its own review timing. |
 | [open-spaced-repetition/fsrs-optimizer](https://github.com/open-spaced-repetition/fsrs-optimizer) | Fits FSRS parameters to your real review history. Use once you have a few months of Why Loop cards. |
 | [JuliusBrussee/revu-swift](https://github.com/JuliusBrussee/revu-swift) | Open source local-first macOS flashcard app on FSRS. Reference build for MCAT Pattern Academy. |
+| [Zibhelina/etude](https://github.com/Zibhelina/etude) | An open source flashcard app where each card type is a small program with FSRS-6, exam deadlines and a command line for AI agents, a good reference for MCAT Pattern Academy. |
 
 ## Claude skills  (`claude-skills/`)
 
@@ -43,6 +45,7 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [LilProff/claude-study-skills](https://github.com/LilProff/claude-study-skills) | Study skills that turn your slides and notes into lessons, flashcards, mnemonics and a day-by-day plan, worth mining for ideas next to Why Loop and Feynman Coach. Version 0.1 from one developer, so treat it as a trial. |
 | [meetjames24/med-ai-magicians](https://github.com/meetjames24/med-ai-magicians) | Eight Claude skills for med students plus a citation checker and a weekly PubMed digest, worth borrowing from for Feynman Coach and for keeping up with Priolo lab literature. |
 | [Antation/med-notes](https://github.com/Antation/med-notes) | A small set of Claude skills that turn lectures into medical study notes, useful as a comparison point for how Why Loop pages are laid out. Brand new with no users yet, so read the skills before installing. |
+| [atharva557/teach-me-everything](https://github.com/atharva557/teach-me-everything) | A popular Claude skill that turns lecture notes or a topic into one HTML study book with quizzes and flashcards, worth comparing with Feynman Coach for how it checks understanding. |
 
 ## MCP servers  (`mcp-servers/`)
 
@@ -54,6 +57,7 @@ Run `./pull.sh` to clone everything into `~/Toolbox/<folder>/`. Re-running it up
 | [yilewang/llm-for-zotero](https://github.com/yilewang/llm-for-zotero) | A research agent inside Zotero that answers questions across your saved papers with citations, useful for keeping up with Priolo lab reading. |
 | [papersgpt/papersgpt-for-zotero](https://github.com/papersgpt/papersgpt-for-zotero) | A Zotero plugin that searches across all your saved papers, sends you a daily digest of new PubMed and bioRxiv papers on topics you pick, and connects to Claude through its own MCP server. |
 | [introfini/ZotSeek](https://github.com/introfini/ZotSeek) | Searches your Zotero papers by meaning on your own machine and lets Claude cite results with links that open to the matching PDF page, useful for Priolo lab reading. |
+| [cyanheads/nih-reporter-mcp-server](https://github.com/cyanheads/nih-reporter-mcp-server) | Lets Claude look up NIH grants, see who funds a lab and link grants to their PubMed papers, handy for reading up on the Priolo lab's field and labs you might apply to. |
 
 ## Diagrams  (`diagrams/`)
 
